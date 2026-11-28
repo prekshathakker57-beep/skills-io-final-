@@ -1,8 +1,9 @@
 {
   "name": "skills-io-final",
   "compatibility_date": "2025-11-01",
+  "previews": {},
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   }
 }
