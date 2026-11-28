@@ -9,14 +9,19 @@
   gtag('js', new Date());
 
   gtag('config', 'G-P39467WCE7');
+
+  // Count taps on phone numbers as leads
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href^="tel:"]')) gtag('event', 'call_click');
+  }, true);
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
     <title>Skills IO – SAP Training Institute in Thane &amp; Mumbai</title>
-    <meta name="description" content="Skills IO offers SAP S/4HANA training &amp; internships in Thane West &amp; Mumbai Central Line: FI, CO, SD, MM, PP, ABAP, SuccessFactors, BASIS, EWM, Ariba &amp; more." />
+    <meta name="description" content="SAP S/4HANA training &amp; internships in Thane West for Mumbai Central Line &amp; Navi Mumbai learners: FI, CO, SD, MM, PP, ABAP, SuccessFactors &amp; more." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://skillsiolearning.com/" />
-    <meta name="keywords" content="Skills IO, Best training institutes in Thane, Best training institutes near me, Best SAP training institutes, SAP training in Mumbai, Best SAP training institutes in Mumbai, SAP training institute Thane, SAP training Mumbai, SAP courses Central Line Mumbai, SAP classes Thane West, SAP institute Ram Maruti Road Thane, SAP S/4HANA training Maharashtra, SAP FICO course Mumbai, SAP FI training Thane, SAP CO Management Accounting, SAP SD Sales and Distribution course, SAP MM Sourcing and Procurement training, SAP PP Production Planning course, SAP ABAP developer training Mumbai, SAP SuccessFactors Employee Central course, SAP BASIS training, SAP PS Project Systems, SAP QM Quality Management, SAP WM Warehouse Management, SAP EWM Extended Warehouse Management, SAP TM Transportation Management, SAP Ariba training, SAP Hybris course, SAP certification coaching India, SAP internship Mumbai Thane, SAP classes near Dadar Kurla Ghatkopar Vikhroli Bhandup Mulund Thane Dombivli Kalyan" />
+    <meta name="keywords" content="Skills IO, Best training institutes in Thane, Best training institutes near me, Best SAP training institutes, SAP training in Mumbai, Best SAP training institutes in Mumbai, SAP training institute Thane, SAP training Mumbai, SAP courses Central Line Mumbai, SAP classes Thane West, SAP institute Ram Maruti Road Thane, SAP S/4HANA training Maharashtra, SAP FICO course Mumbai, SAP FI training Thane, SAP CO Management Accounting, SAP SD Sales and Distribution course, SAP MM Sourcing and Procurement training, SAP PP Production Planning course, SAP ABAP developer training Mumbai, SAP SuccessFactors Employee Central course, SAP BASIS training, SAP PS Project Systems, SAP QM Quality Management, SAP WM Warehouse Management, SAP EWM Extended Warehouse Management, SAP TM Transportation Management, SAP Ariba training, SAP Hybris course, SAP certification coaching India, SAP internship Mumbai Thane, SAP training Navi Mumbai, SAP classes near Vashi Nerul Belapur Kharghar Panvel Airoli, SAP classes near Dadar Kurla Ghatkopar Vikhroli Bhandup Mulund Thane Dombivli Kalyan" />
     <!-- Geo-location & Regional SEO (Central Line, Mumbai, Maharashtra, India) -->
     <meta name="geo.region" content="IN-MH" />
     <meta name="geo.placename" content="Central Line, Thane, Mumbai, Maharashtra, India" />
@@ -29,18 +34,22 @@
     <link rel="alternate" hreflang="x-default" href="https://skillsiolearning.com/" />
     <!-- OpenGraph & Twitter Social Cards -->
     <meta property="og:title" content="Skills IO – SAP Training Institute in Thane &amp; Mumbai" />
-    <meta property="og:description" content="Skills IO offers SAP S/4HANA training &amp; internships in Thane West &amp; Mumbai Central Line: FI, CO, SD, MM, PP, ABAP, SuccessFactors, BASIS, EWM, Ariba &amp; more." />
+    <meta property="og:description" content="SAP S/4HANA training &amp; internships in Thane West for Mumbai Central Line &amp; Navi Mumbai learners: FI, CO, SD, MM, PP, ABAP, SuccessFactors &amp; more." />
     <meta property="og:site_name" content="Skills IO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://skillsiolearning.com/" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://skillsiolearning.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Skills IO – SAP training in Thane and Mumbai" />
     <meta property="place:location:latitude" content="19.1895" />
     <meta property="place:location:longitude" content="72.9725" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Skills IO – SAP Training Institute in Thane &amp; Mumbai" />
-    <meta name="twitter:description" content="Skills IO offers SAP S/4HANA training &amp; internships in Thane West &amp; Mumbai Central Line: FI, CO, SD, MM, PP, ABAP, SuccessFactors, BASIS, EWM, Ariba &amp; more." />
+    <meta name="twitter:description" content="SAP S/4HANA training &amp; internships in Thane West for Mumbai Central Line &amp; Navi Mumbai learners: FI, CO, SD, MM, PP, ABAP, SuccessFactors &amp; more." />
     <meta name="twitter:image" content="https://skillsiolearning.com/og-image.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
@@ -53,17 +62,26 @@
           "name": "Skills IO",
           "url": "https://skillsiolearning.com/",
           "inLanguage": "en-IN",
-          "description": "SAP S/4HANA career training, certification coaching, and internships in Thane West and Mumbai's Central Line corridor, Maharashtra, India."
+          "description": "SAP S/4HANA career training, certification coaching, and internships in Thane West and Mumbai's Central Line corridor, Maharashtra, India.",
+          "publisher": {
+            "@id": "https://skillsiolearning.com/#organization"
+          }
         },
         {
           "@context": "https://schema.org",
-          "@type": ["EducationalOrganization", "LocalBusiness"],
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
           "name": "Skills IO",
-          "url": "https://skillsiolearning.com",
+          "url": "https://skillsiolearning.com/",
           "logo": "https://skillsiolearning.com/icon-192.png",
           "image": "https://skillsiolearning.com/og-image.png",
           "description": "Skills IO offers SAP career training, certification preparation, and internships across S/4HANA FI, CO, SD, MM, PP, ABAP, SuccessFactors Employee Central, BASIS, EWM, Ariba, and more on Mumbai's Central Line in Thane West, Maharashtra, India.",
-          "telephone": ["+91-86558-96374", "+91-87558-96376"],
+          "telephone": [
+            "+91-86558-96374",
+            "+91-87558-96376"
+          ],
           "knowsAbout": [
             "SAP S/4HANA Finance (FI)",
             "SAP S/4HANA Management Accounting (CO)",
@@ -87,7 +105,7 @@
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "206-207, Mayur CHS, Above Peshwai Sarees, Near PNG Jewellers, Ram Maruti Road, Thane (W)",
-            "addressLocality": "Thane, Mumbai (Central Line)",
+            "addressLocality": "Thane",
             "addressRegion": "Maharashtra",
             "postalCode": "400602",
             "addressCountry": "IN"
@@ -109,52 +127,307 @@
               "geoRadius": "35000",
               "description": "Central Line corridor, Mumbai Metropolitan Region, Maharashtra, India"
             },
-            { "@type": "Place", "name": "Central Line, Mumbai Suburban Railway, Maharashtra" },
-            { "@type": "City", "name": "Mumbai" },
-            { "@type": "City", "name": "Thane" },
-            { "@type": "Place", "name": "Dadar, Mumbai" },
-            { "@type": "Place", "name": "Matunga, Mumbai" },
-            { "@type": "Place", "name": "Sion, Mumbai" },
-            { "@type": "Place", "name": "Kurla, Mumbai" },
-            { "@type": "Place", "name": "Vidyavihar, Mumbai" },
-            { "@type": "Place", "name": "Ghatkopar, Mumbai" },
-            { "@type": "Place", "name": "Vikhroli, Mumbai" },
-            { "@type": "Place", "name": "Kanjurmarg, Mumbai" },
-            { "@type": "Place", "name": "Bhandup, Mumbai" },
-            { "@type": "Place", "name": "Nahur, Mumbai" },
-            { "@type": "Place", "name": "Mulund, Mumbai" },
-            { "@type": "Place", "name": "Kalwa, Thane" },
-            { "@type": "Place", "name": "Mumbra, Thane" },
-            { "@type": "Place", "name": "Diva, Thane" },
-            { "@type": "Place", "name": "Dombivli, Maharashtra" },
-            { "@type": "Place", "name": "Kalyan, Maharashtra" },
-            { "@type": "Place", "name": "Ambernath, Maharashtra" },
-            { "@type": "Place", "name": "Badlapur, Maharashtra" },
-            { "@type": "State", "name": "Maharashtra" },
-            { "@type": "Country", "name": "India" }
+            {
+              "@type": "Place",
+              "name": "Central Line, Mumbai Suburban Railway, Maharashtra"
+            },
+            {
+              "@type": "City",
+              "name": "Mumbai"
+            },
+            {
+              "@type": "City",
+              "name": "Thane"
+            },
+            {
+              "@type": "Place",
+              "name": "Dadar, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Matunga, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Sion, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Kurla, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Vidyavihar, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Ghatkopar, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Vikhroli, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Kanjurmarg, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Bhandup, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Nahur, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Mulund, Mumbai"
+            },
+            {
+              "@type": "Place",
+              "name": "Kalwa, Thane"
+            },
+            {
+              "@type": "Place",
+              "name": "Mumbra, Thane"
+            },
+            {
+              "@type": "Place",
+              "name": "Diva, Thane"
+            },
+            {
+              "@type": "Place",
+              "name": "Dombivli, Maharashtra"
+            },
+            {
+              "@type": "Place",
+              "name": "Kalyan, Maharashtra"
+            },
+            {
+              "@type": "Place",
+              "name": "Ambernath, Maharashtra"
+            },
+            {
+              "@type": "Place",
+              "name": "Badlapur, Maharashtra"
+            },
+            { "@type": "City", "name": "Navi Mumbai" },
+            { "@type": "Place", "name": "Airoli, Navi Mumbai" },
+            { "@type": "Place", "name": "Ghansoli, Navi Mumbai" },
+            { "@type": "Place", "name": "Vashi, Navi Mumbai" },
+            { "@type": "Place", "name": "Nerul, Navi Mumbai" },
+            { "@type": "Place", "name": "CBD Belapur, Navi Mumbai" },
+            { "@type": "Place", "name": "Kharghar, Navi Mumbai" },
+            { "@type": "Place", "name": "Panvel, Navi Mumbai" },
+            {
+              "@type": "State",
+              "name": "Maharashtra"
+            },
+            {
+              "@type": "Country",
+              "name": "India"
+            }
           ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "SAP Career Training Courses",
             "itemListElement": [
-              { "@type": "Course", "courseCode": "FI", "name": "SAP S/4HANA Finance (FI)", "description": "Practical SAP S/4HANA Finance training covering financial management, reporting, and compliance in Thane & Mumbai." },
-              { "@type": "Course", "courseCode": "SD", "name": "SAP S/4HANA Sales & Distribution (SD)", "description": "Hands-on SAP S/4HANA Sales & Distribution training for order-to-cash, billing, and sales operations." },
-              { "@type": "Course", "courseCode": "MM", "name": "SAP S/4HANA Sourcing & Procurement (MM)", "description": "Comprehensive SAP S/4HANA MM training covering procurement, inventory, and supply chain management." },
-              { "@type": "Course", "courseCode": "PP", "name": "SAP S/4HANA Production Planning (PP)", "description": "SAP S/4HANA Production Planning training for manufacturing workflows, MRP, and shop floor control." },
-              { "@type": "Course", "courseCode": "ABAP", "name": "SAP S/4HANA Back-End Developer / ABAP", "description": "SAP S/4HANA ABAP programming and back-end application development course." },
-              { "@type": "Course", "courseCode": "EC", "name": "SAP SuccessFactors Employee Central", "description": "Cloud HR management training in SAP SuccessFactors Employee Central." },
-              { "@type": "Course", "courseCode": "CO", "name": "SAP S/4HANA Management Accounting (CO)", "description": "Controlling, cost center accounting, and profitability analysis in SAP S/4HANA." },
-              { "@type": "Course", "courseCode": "PS", "name": "SAP S/4HANA Project Systems (PS)", "description": "Project lifecycle planning, budgeting, and execution with SAP S/4HANA Project Systems." },
-              { "@type": "Course", "courseCode": "QM", "name": "SAP S/4HANA Quality Management (QM)", "description": "Quality planning, inspection, and compliance processes in SAP S/4HANA." },
-              { "@type": "Course", "courseCode": "Admin", "name": "SAP S/4HANA Administration & Certification", "description": "SAP S/4HANA system administration and certification readiness training." },
-              { "@type": "Course", "courseCode": "BASIS", "name": "SAP BASIS", "description": "SAP BASIS system administration, architecture, and operations training." },
-              { "@type": "Course", "courseCode": "WM", "name": "SAP S/4HANA Warehouse Management (WM)", "description": "Warehouse operations and inventory control training in SAP WM." },
-              { "@type": "Course", "courseCode": "EWM", "name": "SAP S/4HANA Extended Warehouse Management (EWM)", "description": "Advanced logistics and warehouse automation training in SAP S/4HANA EWM." },
-              { "@type": "Course", "courseCode": "TM", "name": "SAP S/4HANA Transportation Management (TM)", "description": "Freight planning, routing, and logistics execution with SAP S/4HANA TM." },
-              { "@type": "Course", "courseCode": "ARIBA", "name": "SAP Ariba", "description": "Cloud procurement and supplier collaboration training in SAP Ariba." },
-              { "@type": "Course", "courseCode": "HYBRIS", "name": "SAP Hybris", "description": "SAP Commerce Cloud / Hybris enterprise e-commerce training." }
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "FI",
+                  "name": "SAP S/4HANA Finance (FI)",
+                  "description": "Practical SAP S/4HANA Finance training covering financial management, reporting, and compliance in Thane & Mumbai.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "SD",
+                  "name": "SAP S/4HANA Sales & Distribution (SD)",
+                  "description": "Hands-on SAP S/4HANA Sales & Distribution training for order-to-cash, billing, and sales operations.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "MM",
+                  "name": "SAP S/4HANA Sourcing & Procurement (MM)",
+                  "description": "Comprehensive SAP S/4HANA MM training covering procurement, inventory, and supply chain management.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "PP",
+                  "name": "SAP S/4HANA Production Planning (PP)",
+                  "description": "SAP S/4HANA Production Planning training for manufacturing workflows, MRP, and shop floor control.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "ABAP",
+                  "name": "SAP S/4HANA Back-End Developer / ABAP",
+                  "description": "SAP S/4HANA ABAP programming and back-end application development course.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "EC",
+                  "name": "SAP SuccessFactors Employee Central",
+                  "description": "Cloud HR management training in SAP SuccessFactors Employee Central.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "CO",
+                  "name": "SAP S/4HANA Management Accounting (CO)",
+                  "description": "Controlling, cost center accounting, and profitability analysis in SAP S/4HANA.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "PS",
+                  "name": "SAP S/4HANA Project Systems (PS)",
+                  "description": "Project lifecycle planning, budgeting, and execution with SAP S/4HANA Project Systems.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "QM",
+                  "name": "SAP S/4HANA Quality Management (QM)",
+                  "description": "Quality planning, inspection, and compliance processes in SAP S/4HANA.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "Admin",
+                  "name": "SAP S/4HANA Administration & Certification",
+                  "description": "SAP S/4HANA system administration and certification readiness training.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "BASIS",
+                  "name": "SAP BASIS",
+                  "description": "SAP BASIS system administration, architecture, and operations training.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "WM",
+                  "name": "SAP S/4HANA Warehouse Management (WM)",
+                  "description": "Warehouse operations and inventory control training in SAP WM.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "EWM",
+                  "name": "SAP S/4HANA Extended Warehouse Management (EWM)",
+                  "description": "Advanced logistics and warehouse automation training in SAP S/4HANA EWM.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "TM",
+                  "name": "SAP S/4HANA Transportation Management (TM)",
+                  "description": "Freight planning, routing, and logistics execution with SAP S/4HANA TM.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "ARIBA",
+                  "name": "SAP Ariba",
+                  "description": "Cloud procurement and supplier collaboration training in SAP Ariba.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Course",
+                  "courseCode": "HYBRIS",
+                  "name": "SAP Hybris",
+                  "description": "SAP Commerce Cloud / Hybris enterprise e-commerce training.",
+                  "provider": {
+                    "@id": "https://skillsiolearning.com/#organization"
+                  }
+                }
+              }
             ]
-          }
+          },
+          "@id": "https://skillsiolearning.com/#organization",
+          "email": "contact@skillsiolearning.com"
         }
       ]
     </script>
@@ -191,26 +464,77 @@
         }
       })();
     </script>
+    <style>.seo-fallback{max-width:48rem;margin:0 auto;padding:2rem 1rem;line-height:1.6}.seo-fallback h1{font-size:2rem}.seo-fallback h2{font-size:1.5rem;margin-top:2rem}.seo-fallback h3{font-weight:700;margin-top:1rem}</style>
   </head>
   <body class="min-h-screen bg-background font-sans text-foreground antialiased">
-    <div id="root"></div>
-    <noscript>
-      <main>
-        <h1>Skills IO – SAP Career Training &amp; Internships in Thane &amp; Mumbai (Central Line)</h1>
-        <p>Practical SAP S/4HANA training and internships in Thane West, Ram Maruti Road, serving Mumbai's Central Line corridor (Dadar, Kurla, Ghatkopar, Mulund, Thane, Dombivli, Kalyan) across Maharashtra, India.</p>
-        <h2>SAP Courses Offered</h2>
+    <div id="root">
+      <!-- Plain version of the page for crawlers and slow connections. React replaces it on load. Keep it in step with the visible text. -->
+      <main class="seo-fallback">
+        <h1>Build the SAP career you’re ready for.</h1>
+        <p>SAP career training. Skills IO helps professionals build practical SAP expertise across leading SAP domains and move toward stronger career opportunities.</p>
+        <p>SAP S/4HANA training and internships in Thane West, Ram Maruti Road, serving Mumbai’s Central Line (Dadar, Kurla, Ghatkopar, Mulund, Thane, Dombivli, Kalyan) and Navi Mumbai.</p>
+        <h2>Courses to explore</h2>
+        <h3>SAP S/4HANA Finance (FI)</h3>
+        <p>Equips professionals with advanced skills to streamline financial processes, ensuring accurate reporting and compliance with global accounting standards.</p>
+        <p>Participants gain the ability to leverage real-time analytics within S/4HANA FI, facilitating informed financial decision-making, forecasting, and enhancing overall financial performance.</p>
+        <p>Completing the course positions individuals as experts in S/4HANA Finance, enhancing career trajectory and making them valuable assets for organizations seeking to optimize financial management processes.</p>
+        <h3>SAP S/4HANA Sales &amp; Distribution (SD)</h3>
+        <p>Empowers professionals to master sales processes, optimizing customer engagement and accelerating revenue growth.</p>
+        <p>Participants gain expertise in utilizing S/4HANA integrated solutions to streamline order-to-cash processes, enhance customer satisfaction, and make data-driven sales decisions.</p>
+        <p>Completing the course positions individuals as proficient S/4HANA SD specialists, unlocking opportunities for career advancement in sales and distribution roles within organizations leveraging SAP technologies.</p>
+        <h3>SAP S/4HANA Sourcing &amp; Procurement (MM)</h3>
+        <p>Equips professionals with advanced skills to strategically manage procurement processes, ensuring optimal supplier relationships and cost efficiencies.</p>
+        <p>Participants gain expertise in leveraging technologies within S/4HANA to enhance sourcing strategies, streamline procurement workflows, and contribute to business agility.</p>
+        <p>Completing the course enhances career prospects, positioning individuals as experts in sourcing and procurement within SAP S/4HANA and making them valuable assets for organizations seeking to optimize supply chain processes.</p>
+        <h3>SAP S/4HANA Production Planning (PP)</h3>
+        <p>Enables professionals to optimize and streamline production processes, ensuring efficient resource utilization and timely delivery.</p>
+        <p>Participants acquire skills to leverage real-time analytics within S/4HANA, make informed decisions, anticipate demand, and enhance production efficiency.</p>
+        <p>Completing the course positions individuals as experts in production planning within SAP S/4HANA, enhancing career prospects and making them valuable contributors to organizations seeking to elevate manufacturing capabilities.</p>
+        <h3>SAP S/4HANA Back-End Developer / ABAP</h3>
+        <p>Hones professionals’ programming skills, enabling development of advanced applications within the SAP S/4HANA ecosystem.</p>
+        <p>Participants acquire expertise in leveraging ABAP for innovation, customization, and tailored solutions for business requirements.</p>
+        <p>Completing the course positions individuals as adept SAP S/4HANA ABAP developers, opening career growth avenues and making them contributors to organizations leveraging SAP advanced functionality.</p>
+        <h3>SAP SuccessFactors Employee Central</h3>
+        <p>Enables professionals to master centralized HR processes, from employee records to time management, ensuring streamlined and efficient HR operations.</p>
+        <p>Participants gain proficiency in navigating the cloud-based SAP SuccessFactors platform, fostering agility in HR processes and staying aligned with evolving workforce needs.</p>
+        <p>Completing the course positions individuals as skilled SAP SuccessFactors Employee Central specialists, opening doors to enhanced career opportunities in HR management roles within organizations leveraging modern HR solutions.</p>
+        <h3>More courses in the catalogue</h3>
         <ul>
-          <li>SAP S/4HANA Finance (FI) &amp; Management Accounting (CO / FICO)</li>
-          <li>SAP S/4HANA Sales &amp; Distribution (SD)</li>
-          <li>SAP S/4HANA Sourcing &amp; Procurement (MM)</li>
-          <li>SAP S/4HANA Production Planning (PP)</li>
-          <li>SAP S/4HANA Back-End Developer / ABAP</li>
-          <li>SAP SuccessFactors Employee Central (EC)</li>
-          <li>SAP S/4HANA Project Systems (PS), Quality Management (QM), Administration &amp; Certification, SAP BASIS, WM, EWM, TM, SAP Ariba, and SAP Hybris</li>
+          <li>Project Systems (PS)</li>
+          <li>Quality Management (QM)</li>
+          <li>Administration &amp; Certification</li>
+          <li>SAP BASIS</li>
+          <li>Management Accounting (CO)</li>
+          <li>Warehouse Management (WM)</li>
+          <li>Extended Warehouse Management (EWM)</li>
+          <li>Transportation Management (TM)</li>
+          <li>SAP Ariba</li>
+          <li>SAP Hybris</li>
         </ul>
-        <p>Location: 206-207, Mayur CHS, Above Peshwai Sarees, Near PNG Jewellers, Ram Maruti Road, Thane (W) - 400602, Central Line, Mumbai, Maharashtra, India.</p>
+        <h2>Questions, answered</h2>
+        <h3>What is Skills IO?</h3>
+        <p>Skills IO is an SAP training and career-development platform that helps professionals build practical knowledge across leading SAP domains.</p>
+        <h3>What SAP courses are available?</h3>
+        <p>Courses are offered across leading SAP domains, with full details for FI, SD, MM, PP, Back-End Developer / ABAP and SuccessFactors Employee Central.</p>
+        <h3>Which SAP domain should I choose?</h3>
+        <p>Start from your background and the direction you want your career to take. Tell us on the Start your journey form and we will help you narrow it down.</p>
+        <h3>Are the courses suitable for beginners?</h3>
+        <p>Starting points differ by program. Share your experience level when you enquire and we will confirm the right fit.</p>
+        <h3>Can working professionals join?</h3>
+        <p>The enquiry form asks about your current role and experience so the team can advise on the program that suits you.</p>
+        <h3>Which SAP modules are covered?</h3>
+        <p>FI, SD, MM, PP, Back-End Developer / ABAP and SuccessFactors Employee Central, plus PS, QM, Administration, BASIS, CO, WM, EWM, TM, Ariba and Hybris in the catalogue.</p>
+        <h3>Do you take students from Navi Mumbai and the Central Line?</h3>
+        <p>Skills IO is on Ram Maruti Road, Thane (West). You can reach Thane by local train from Central Line stations, and from Navi Mumbai on the Trans-Harbour line. Contact us to confirm batch options.</p>
+      <h3>How do I enquire about a course?</h3>
+        <p>Choose the program you are interested in and use the Start your journey form to enquire about it.</p>
+        <h3>Can I learn more than one SAP module?</h3>
+        <p>Tell us which modules interest you in your enquiry and we will advise on the options.</p>
+        <h2>Contact</h2>
+        <address>206-207, Mayur CHS, Above Peshwai Sarees, Near PNG Jewellers, Ram Maruti Road, Thane (W) - 400602, Maharashtra, India</address>
+        <p><a href="tel:+918655896374">+91 86558 96374</a> · <a href="tel:+918755896376">+91 87558 96376</a> · <a href="mailto:contact@skillsiolearning.com">contact@skillsiolearning.com</a></p>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
